@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Guess the Number</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body class="light-mode">
+<div id="nameModal" class="modal-overlay">
+    <div class="modal">
+        <h2>Welcome!</h2>
+        <p>Enter your name to begin:</p>
+        <input type="text" id="playerNameInput" placeholder="Your name..." autofocus />
+        <button onclick="startGame()" class="primary">Start Game</button>
+        <button onclick="toggleMode()" class="toggle-mode">🌓</button>
+    </div>
+</div>
+
+<div class="bg-blur"></div>
+
+<div class="container">
+    <div class="game-box" id="gameBox" style="display: none;">
+        <h1><span>🎯</span> Guess the Number</h1>
+        <p class="subtext">Enter a number between <strong>1</strong> and <strong>100</strong></p>
+
+        <p class="info" id="welcomeText"></p>
+
+        <input type="number" id="guessInput" placeholder="Your guess..." min="1" max="100" />
+
+        <div class="button-group">
+            <button class="primary" onclick="makeGuess()">
+                <span>🎲</span> Guess
+            </button>
+            <button class="secondary" onclick="restartGame()">
+                <span>🔄</span> Restart
+            </button>
+        </div>
+
+        <div class="progress-wrapper">
+            <label>Attempts Left:</label>
+            <progress id="attemptProgress" value="5" max="5"></progress>
+            <span id="attemptsLeft">5</span>
+        </div>
+
+        <p class="feedback" id="feedback"></p>
+    </div>
+</div>
+
+<canvas id="confettiCanvas"></canvas>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
